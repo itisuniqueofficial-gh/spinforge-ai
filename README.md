@@ -227,6 +227,28 @@ https://github.com/itisuniqueofficial-gh/spinforge-ai
 /tools/image-to-360-spin-video
 ```
 
+### Koyeb Docker Settings
+
+Use these values in the Docker configuration screen:
+
+```text
+Dockerfile location: Dockerfile
+Entrypoint override: leave empty
+Command override: leave empty
+Target override: leave empty
+Work directory override: leave empty
+Exposed port: 8000
+```
+
+The Dockerfile already defines:
+
+```dockerfile
+WORKDIR /app
+CMD ["gunicorn", "app:app", "--config", "gunicorn.conf.py"]
+```
+
+Do not run `python app.py` on Koyeb. The production service should start with Gunicorn.
+
 ### Local Docker Test
 
 ```bash
