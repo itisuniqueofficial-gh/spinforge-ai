@@ -17,6 +17,7 @@ outputs/*
 !uploads/.gitkeep
 !outputs/.gitkeep
 !outputs/frames/
+outputs/frames/*
 !outputs/frames/.gitkeep
 .DS_Store
 Thumbs.db
