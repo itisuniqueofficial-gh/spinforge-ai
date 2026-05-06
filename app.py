@@ -152,6 +152,11 @@ def index():
     return render_page("index.html", title="SpinForge AI | 360 Spin Video Generator", description="Create stable centered 360-style MP4 loops from one uploaded image.", page="home")
 
 
+@app.get("/health")
+def health():
+    return jsonify({"status": "ok", "service": "spinforge-ai"})
+
+
 @app.get("/generate")
 @app.get("/tools/image-to-360-spin-video")
 def generate_page():
@@ -260,7 +265,7 @@ def robots_txt():
 
 @app.get("/sitemap.xml")
 def sitemap_xml():
-    pages = ["/", "/generate", "/tools/image-to-360-spin-video", "/privacy-policy", "/terms", "/contact"]
+    pages = ["/", "/generate", "/tools/image-to-360-spin-video", "/privacy-policy", "/terms", "/contact", "/health"]
     urls = "".join(f"<url><loc>{site_url(path)}</loc><changefreq>weekly</changefreq><priority>{'1.0' if path == '/' else '0.7'}</priority></url>" for path in pages)
     return Response(f"<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>{urls}</urlset>", mimetype="application/xml")
 

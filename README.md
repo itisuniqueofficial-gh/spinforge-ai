@@ -187,8 +187,79 @@ Recommended production stack:
 Example Gunicorn command:
 
 ```bash
-gunicorn -w 2 -b 0.0.0.0:5000 app:app
+gunicorn app:app --config gunicorn.conf.py
 ```
+
+## Koyeb Deployment
+
+SpinForge AI is Koyeb-ready and should be deployed with Docker for reliable FFmpeg and OpenCV system dependencies.
+
+### Required Environment Variables
+
+```text
+FLASK_ENV=production
+SECRET_KEY=change-this-random-secret
+MAX_UPLOAD_MB=25
+OUTPUT_RETENTION_HOURS=6
+PORT=8000
+```
+
+### Docker Deployment on Koyeb
+
+1. Push the code to GitHub:
+
+```text
+https://github.com/itisuniqueofficial-gh/spinforge-ai
+```
+
+2. Open the Koyeb dashboard.
+3. Create a new app.
+4. Choose the GitHub repository.
+5. Select Dockerfile deployment.
+6. Set service type to `Web Service`.
+7. Set port to `8000`.
+8. Add the environment variables listed above.
+9. Deploy.
+10. Test these URLs:
+
+```text
+/health
+/tools/image-to-360-spin-video
+```
+
+### Local Docker Test
+
+```bash
+docker build -t spinforge-ai .
+docker run -p 8000:8000 --env PORT=8000 spinforge-ai
+```
+
+Open:
+
+```text
+http://localhost:8000/health
+http://localhost:8000/tools/image-to-360-spin-video
+```
+
+### Storage Warning
+
+Koyeb's filesystem is ephemeral. Files in `uploads/`, `outputs/`, and `outputs/frames/` can be deleted on restart or redeploy.
+
+For permanent production storage, use S3/R2-compatible object storage such as Cloudflare R2.
+
+### Performance Notes
+
+Video generation is CPU-heavy. Recommended production limits:
+
+- Maximum duration: 10 seconds
+- Maximum FPS: 30
+- Maximum upload size: 25MB
+- One Gunicorn worker
+- Cleanup old generated files regularly
+
+### Buildpack Deployment
+
+Buildpack deployment can work only if FFmpeg and required OpenCV libraries are available. Docker deployment is recommended because the Dockerfile installs FFmpeg and required system libraries explicitly.
 
 ## Security Notes
 
