@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#f6f4ee"/>
+  <circle cx="1040" cy="110" r="260" fill="#d9efe9"/>
+  <circle cx="160" cy="540" r="230" fill="#f0d9c1"/>
+  <rect x="110" y="120" width="1060" height="400" rx="42" fill="#ffffff" stroke="#ded8ca" stroke-width="4"/>
+  <text x="165" y="245" fill="#126b5a" font-family="Arial, sans-serif" font-size="42" font-weight="700">SpinForge AI</text>
+  <text x="165" y="330" fill="#14201d" font-family="Arial, sans-serif" font-size="72" font-weight="800">360 Spin Video Generator</text>
+  <text x="165" y="400" fill="#61706b" font-family="Arial, sans-serif" font-size="32">Python, Flask, FFmpeg, OpenCV, Pillow, rembg</text>
+  <path d="M900 220c70 0 126 56 126 126s-56 126-126 126-126-56-126-126" fill="none" stroke="#126b5a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M762 343l48-62 32 72z" fill="#126b5a"/>
+</svg>

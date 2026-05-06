@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can I make a spin video from one image?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The generator uses image preprocessing and frame animation to create a 360-style rotating illusion from a single JPG, PNG, JPEG, or WEBP file."}},
+    {"@type": "Question", "name": "Do I need editing software?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload an image, choose the settings, generate the MP4, and download the finished video."}},
+    {"@type": "Question", "name": "Are uploaded files stored permanently?", "acceptedAnswer": {"@type": "Answer", "text": "No. Uploaded images and generated videos are stored temporarily and cleaned up automatically after a fixed time."}}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero section-pad">
+  <div class="hero-copy">
+    <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Image to spin video</span>
+    <h1>Create 360-style product videos from one image.</h1>
+    <p>SpinForge AI turns a still product photo into a polished rotating MP4 with smooth motion, background options, and export presets for shops, ads, listings, and social posts.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('generate_page') }}"><i class="fa-solid fa-upload"></i> Upload Image</a>
+      <a class="button secondary" href="#how-it-works">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-label="Demo product spin preview">
+    <div class="orbit-grid"></div>
+    <div class="demo-card before-card">
+      <span>Before</span>
+      <div class="demo-object still"></div>
+    </div>
+    <div class="demo-card after-card">
+      <span>After</span>
+      <div class="spin-stage"><div class="demo-object spinning"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad demo-split" aria-labelledby="demo-title">
+  <div>
+    <span class="section-kicker">Before and after</span>
+    <h2 id="demo-title">A product-photo workflow built for fast output.</h2>
+    <p>Upload a clean image, preview it instantly, then generate a rotating video effect without opening a timeline editor. The output is a standard MP4 that works in browsers, storefronts, and ad platforms.</p>
+  </div>
+  <div class="comparison-panel">
+    <div><strong>Input</strong><span>One image</span></div>
+    <i class="fa-solid fa-arrow-right-long"></i>
+    <div><strong>Output</strong><span>Spin MP4</span></div>
+  </div>
+</section>
+
+<section class="section-pad" aria-labelledby="features-title">
+  <span class="section-kicker">Features</span>
+  <h2 id="features-title">Everything needed for a practical spin-video generator.</h2>
+  <div class="card-grid">
+    <article class="feature-card"><i class="fa-solid fa-sliders"></i><h3>Flexible Controls</h3><p>Choose duration, motion speed, direction, background treatment, and export size.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-shield-halved"></i><h3>Safe Uploads</h3><p>Files are validated by extension and image content, renamed with UUIDs, and cleaned automatically.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-video"></i><h3>MP4 Export</h3><p>FFmpeg creates browser-friendly H.264 videos with fast-start playback for web use.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-mobile-screen"></i><h3>Responsive UI</h3><p>The upload and result screens are designed for phone, tablet, laptop, and desktop workflows.</p></article>
+  </div>
+</section>
+
+<section class="section-pad steps" id="how-it-works" aria-labelledby="how-title">
+  <span class="section-kicker">How it works</span>
+  <h2 id="how-title">Generate a spin video in three steps.</h2>
+  <div class="step-grid">
+    <article><span>01</span><h3>Upload</h3><p>Add a JPG, JPEG, PNG, or WEBP product image using drag and drop or the file picker.</p></article>
+    <article><span>02</span><h3>Customize</h3><p>Select motion, direction, background, duration, and output resolution.</p></article>
+    <article><span>03</span><h3>Download</h3><p>Generate the video, preview it in the browser, and download the MP4.</p></article>
+  </div>
+</section>
+
+<section class="section-pad faq" aria-labelledby="faq-title">
+  <span class="section-kicker">FAQ</span>
+  <h2 id="faq-title">Common questions</h2>
+  <details open><summary>Is this a true 3D model generator?</summary><p>No. It creates a 360-style rotation illusion from a single image using smooth transforms, zoom, pan, and background treatment.</p></details>
+  <details><summary>Which image formats are supported?</summary><p>JPG, JPEG, PNG, and WEBP files are supported with a configurable upload size limit.</p></details>
+  <details><summary>Can I use transparent PNGs?</summary><p>Yes. Transparent areas are composited over the selected video background. The checker background simulates transparency in MP4 output.</p></details>
+  <details><summary>Where are files stored?</summary><p>Uploads are saved in <code>/uploads</code>, generated videos in <code>/outputs</code>, and old files are automatically removed.</p></details>
+</section>
+{% endblock %}

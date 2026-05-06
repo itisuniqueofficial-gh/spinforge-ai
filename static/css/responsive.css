@@ -1,0 +1,32 @@
+@media (max-width: 980px) {
+  .hero, .demo-split, .generator-grid, .contact-page { grid-template-columns: 1fr; }
+  .hero { min-height: auto; padding-top: 3rem; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .generator-grid .result-panel { grid-column: auto; }
+}
+@media (max-width: 720px) {
+  .site-header { width: min(100% - 1rem, 1180px); border-radius: 24px; align-items: flex-start; }
+  .nav-toggle { display: grid; place-items: center; }
+  .site-nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% + .5rem); padding: .8rem; border: 1px solid var(--line); border-radius: 20px; background: #fff; flex-direction: column; align-items: stretch; }
+  .site-nav.open { display: flex; }
+  .section-pad, .generator-grid { width: min(100% - 1.25rem, 1180px); }
+  .section-pad { padding: var(--space-6) 0; }
+  .generator-grid { gap: var(--space-4); padding-bottom: var(--space-6); }
+  .settings-grid, .card-grid, .step-grid { grid-template-columns: 1fr; }
+  .settings-grid label:first-child { grid-column: auto; }
+  .result-header, .site-footer, .comparison-panel { flex-direction: column; align-items: stretch; }
+  .result-actions { justify-content: stretch; }
+  .result-actions .button, .button.full, .hero-actions .button { width: 100%; }
+  .upload-box { min-height: 280px; }
+  .hero-visual { min-height: 420px; }
+  .demo-card { width: 220px; height: 270px; }
+  .before-card { transform: translate(-45px, 72px) rotate(-5deg); }
+  .after-card { transform: translate(45px, -58px) rotate(5deg); }
+  .footer-links { justify-content: flex-start; }
+}
+@media (max-width: 430px) {
+  .brand { font-size: .95rem; }
+  .brand-mark { width: 2rem; height: 2rem; }
+  .panel { padding: var(--space-4); }
+  .color-control { grid-template-columns: 1fr; }
+}

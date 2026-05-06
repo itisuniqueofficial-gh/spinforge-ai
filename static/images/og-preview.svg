@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="SpinForge AI preview">
+  <rect width="1200" height="630" fill="#f6f4ee"/>
+  <circle cx="970" cy="110" r="260" fill="#d9efe9"/>
+  <circle cx="170" cy="520" r="220" fill="#f0d9c1"/>
+  <rect x="110" y="110" width="980" height="410" rx="42" fill="#ffffff" stroke="#ded8ca" stroke-width="4"/>
+  <text x="160" y="235" fill="#126b5a" font-family="Arial, sans-serif" font-size="38" font-weight="700">SpinForge AI</text>
+  <text x="160" y="320" fill="#14201d" font-family="Arial, sans-serif" font-size="66" font-weight="800">AI 360 Spin Video</text>
+  <text x="160" y="390" fill="#61706b" font-family="Arial, sans-serif" font-size="32">Create rotating MP4 product videos from one image.</text>
+  <path d="M864 215c62 0 112 50 112 112s-50 112-112 112-112-50-112-112" fill="none" stroke="#126b5a" stroke-width="24" stroke-linecap="round"/>
+  <path d="M742 324l42-55 28 64z" fill="#126b5a"/>
+</svg>

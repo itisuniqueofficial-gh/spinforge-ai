@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-pad generator-hero">
+  <span class="eyebrow"><i class="fa-solid fa-circle-play"></i> Stable 360 generator</span>
+  <h1>Create a centered 360° spin video.</h1>
+  <p>Upload one image, choose whether to remove the background, pick a solid background color, and generate a stable MP4 loop. The object remains fixed at the exact center in every frame.</p>
+</section>
+
+<section class="generator-grid">
+  <div class="panel upload-panel">
+    <div class="step-label">STEP 1</div>
+    <h2>Upload Image</h2>
+    <label class="upload-box" for="imageInput" data-drop-zone>
+      <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div id="uploadPlaceholder" class="upload-placeholder">
+        <span class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+        <strong>Drag & drop your image here</strong>
+        <span>Supports JPG, PNG, WEBP up to {{ max_upload_mb }}MB</span>
+      </div>
+      <div id="uploadPreviewWrap" class="preview-wrap" hidden>
+        <img id="uploadPreview" alt="Uploaded image preview">
+      </div>
+    </label>
+    <div id="uploadMeta" class="file-meta" hidden></div>
+    <p id="uploadStatus" class="message" role="status"></p>
+  </div>
+
+  <div class="panel settings-panel">
+    <div class="step-label">STEP 2</div>
+    <h2>Choose Settings</h2>
+    <div class="settings-grid">
+      <label>Rotation Style<select id="style"><option value="center_circular_360" selected>Center Circular 360</option><option value="horizontal_360">Horizontal 360</option><option value="vertical_360">Vertical 360</option><option value="smooth_logo_360">Smooth Logo 360</option></select></label>
+      <label>Remove Background<select id="removeBackground"><option value="false" selected>No</option><option value="true">Yes</option></select><small class="field-note">If disabled, the full uploaded image rotates on the selected background color.</small></label>
+      <label>Background Color<div class="color-control"><input id="backgroundColorPicker" type="color" value="#ffffff" aria-label="Background color picker"><input id="backgroundColor" type="text" value="#ffffff" maxlength="7" aria-label="Background hex color"></div></label>
+      <label>Duration<select id="duration"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></label>
+      <label>FPS<select id="fps"><option value="30" selected>30 FPS</option><option value="24">24 FPS</option><option value="15">15 FPS</option></select></label>
+      <label>Direction<select id="direction"><option value="clockwise" selected>Clockwise</option><option value="anticlockwise">Anticlockwise</option></select></label>
+      <label>Quality<select id="quality"><option value="720p">720p HD</option><option value="1080p" selected>1080p Full HD</option></select></label>
+    </div>
+    <p class="field-note">Horizontal/Vertical 360 from one image is a visual 2D illusion: front, edge, mirrored/flipped back, edge, front. For true 3D side/back views, use multiple photos or a 3D model.</p>
+    <button id="generateBtn" class="button primary full" type="button" disabled><i class="fa-solid fa-arrows-spin"></i> Generate Spin Video</button>
+    <p id="generateStatus" class="message" role="status"></p>
+  </div>
+
+  <div class="panel result-panel">
+    <div class="result-header">
+      <div><div class="step-label">STEP 3</div><h2>Result Preview</h2></div>
+      <div id="resultActions" class="result-actions" hidden>
+        <a id="downloadBtn" class="button secondary" href="#" download><i class="fa-solid fa-download"></i> Download MP4</a>
+        <button id="resetBtn" class="button text" type="button"><i class="fa-solid fa-trash-can"></i> Reset</button>
+      </div>
+    </div>
+    <div id="resultEmpty" class="result-empty"><i class="fa-regular fa-circle-play"></i><strong>Your generated video will appear here.</strong><span>Upload an image and generate a stable centered 360 loop.</span></div>
+    <div id="progressCard" class="progress-card-inline" hidden><div class="progress-title">Generating your video</div><div id="progressStep" class="progress-step">Validating image...</div><div class="progress-bar"><div id="progressFill"></div></div><div id="progressPercent" class="progress-percent">0%</div></div>
+    <div id="resultVideoWrap" hidden><video id="resultVideo" controls playsinline></video></div>
+    <div id="errorBox" class="result-empty error-state" role="alert" hidden><i class="fa-solid fa-triangle-exclamation"></i><strong>Generation failed</strong><span id="errorText">Please try again.</span></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/generator.js') }}" defer></script>{% endblock %}

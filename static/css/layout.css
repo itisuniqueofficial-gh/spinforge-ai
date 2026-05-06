@@ -1,0 +1,21 @@
+.site-header { width: min(1180px, calc(100% - 2rem)); margin: 1rem auto 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid rgba(20,32,29,.08); border-radius: 999px; background: rgba(255,255,255,.84); backdrop-filter: blur(18px); position: sticky; top: 1rem; z-index: 20; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; }
+.brand-mark { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--accent), #1fa58b); }
+.site-nav { display: flex; align-items: center; gap: .4rem; }
+.site-nav a { padding: .65rem .9rem; border-radius: 999px; color: var(--muted); font-weight: 700; }
+.site-nav a:hover, .site-nav a.active { color: var(--ink); background: var(--accent-soft); }
+.nav-toggle { display: none; border: 0; background: var(--surface-alt); width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.section-pad { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: clamp(32px, 6vw, 88px) 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); align-items: center; gap: clamp(24px, 4vw, 48px); min-height: 700px; }
+.hero-copy p, .generator-hero p { font-size: clamp(1rem, 2vw, 1.18rem); max-width: 720px; }
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+.demo-split { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 2rem; }
+.card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+.step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.generator-hero { padding-bottom: var(--space-5); }
+.generator-grid { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: var(--space-4) 0 clamp(32px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: clamp(16px, 2vw, 28px); align-items: start; }
+.generator-grid .result-panel { grid-column: 1 / -1; }
+.site-footer { width: min(1180px, calc(100% - 2rem)); margin: 3rem auto 1rem; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); display: flex; justify-content: space-between; gap: 2rem; background: #14201d; color: #fff; }
+.site-footer p { max-width: 440px; color: #cdd8d5; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; align-content: flex-start; justify-content: flex-end; }
+.footer-links a { color: #dfe9e6; }

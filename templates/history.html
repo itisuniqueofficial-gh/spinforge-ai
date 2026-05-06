@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-pad legal-page"><span class="section-kicker">Local history</span><h1>Recent generations</h1><p>This page reads recent generation records from the local SQLite database.</p><div class="history-list">{% for item in generations %}<article class="history-item"><strong>{{ item.status|title }}</strong><span>{{ item.created_at }}</span><p>{{ item.message }}</p>{% if item.output_filename %}<a href="{{ url_for('download_file', filename=item.output_filename) }}">View video</a>{% endif %}</article>{% else %}<p>No generation history yet.</p>{% endfor %}</div></section>
+{% endblock %}
